@@ -36,7 +36,7 @@ Kenwood TM-V71a with roof mounted 5/8 wave vertical
 
 This site is statically generated with [Jekyll](https://jekyllrb.com/)
 and hosted by [Github Pages](https://pages.github.com/). Comments are
-processed by [Staticman](/_posts/2020-09-29-staticman-comments.md) and
+processed by a small self-hosted service and
 committed directly to the [kf7hvm-com](https://github.com/masenf/kf7hvm-com)
 repository.
 

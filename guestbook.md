@@ -7,7 +7,7 @@ title: Guestbook
 ## Thanks for stopping by
 
 Leave a general comment and say hello.
-_All messages submitted are immediately public_.
+_Messages are public. Ones with links wait for approval first_.
 
 <small>
 Note: I used to [log QSOs]({{ site.baseurl }}/qso) on this site, but it just got

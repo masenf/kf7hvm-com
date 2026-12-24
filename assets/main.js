@@ -18,22 +18,25 @@
       data: $(this).serialize(),
       contentType: 'application/x-www-form-urlencoded',
       success: function (data) {
-        showModal('Comment submitted', 'Thanks! Your comment is <a href="https://github.com/masenf/kf7hvm-com/commits">submitted</a>. It will appear shortly.');
+        if (data.status === 'held') {
+          showModal('Comment received', 'Thanks! Your comment will appear once it has been approved.');
+        } else {
+          showModal('Comment submitted', 'Thanks! Your comment is <a href="https://github.com/masenf/kf7hvm-com/commits">submitted</a>. It will appear in a few minutes.');
+        }
 
         $("#comment-form-submit")
           .html("Submit");
 
         $(form)[0].reset();
         $(form).removeClass('disabled');
-        grecaptcha.reset();
+        if (window.turnstile) turnstile.reset();
       },
       error: function (err) {
         console.log(err);
-        var ecode = (err.responseJSON || {}).errorCode || "unknown";
-        showModal('Error', 'An error occured.<br>[' + ecode + ']');
+        showModal('Error', (err.responseJSON || {}).error || 'Something went wrong. Please try again later.');
         $("#comment-form-submit").html("Submit")
         $(form).removeClass('disabled');
-        grecaptcha.reset();
+        if (window.turnstile) turnstile.reset();
       }
     });
     return false;
