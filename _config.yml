@@ -60,9 +60,6 @@ comments_url: https://comments.0x26.net/v1/kf7hvm/comments
 # Cloudflare Turnstile widget (public; the secret key stays on the server)
 turnstile_sitekey: 0x4AAAAAAG_aZTe9tCdUcXKM
 
-# QSO log form: retired, its staticman server is gone
-staticman_log_url: https://staticman.0x26.net/v2/entry/masenf/kf7hvm-com/master/logentry
-
 # allow comments on all posts
 defaults:
   -
@@ -71,10 +68,6 @@ defaults:
       type: "posts"
     values:
       comments: true
-
-reCaptcha:
-  siteKey: 6Lc8zdEZAAAAANBtDvewEwHHO7nl3Q9FLw6ZiPeg
-  secret: ejHM3waHukjzpAxnz8cqyAA70cgCtdLn+QPGg38SrnV2T6OApSpX0rMk6NAaU/UZa0gJtDlhSGe9BaOVFk41EHZ1Zl+QbFkV64uPK14ZRVLAFrU3Psda0WiCYZLd/oEeJfaQ8LAWjm7M6Bjh/lXGZfSXM88Bot3V3ev3hJKnx/mf0+U9YzM4m9RM1Rlt78MExCSVK2WaKxmA5qtvz/wraUePaEZtQD/kg+yBTilJIKPxDbibXiGEN913fFLcNBTMmkAo00eYKcIzSTfKmtBJD/e3x0qiqjR2pmuipX/GzZ+LeZLLIRfS3yfOEIOwnHHEZlUycWqAAW3uWMPBgv/e6bPmSQJlZ6vfb3tMpDbqpIi2zdBtGRzp1uvNIF+/QS8bRrR1unsgkbLnXLrOrA0zu5D+x7Cy+zIYcVhat536ZQOM8t5Fij/fGh74G0Ke1jrYpwJjYjt+7estZGVpm7b1HWPAe6Gswhr+Bcwfge5AeX13fLVR3xwiWLnteNlP9RbE5inbsrroTKA3SbewKOhDevecELqujPULNLltiDOK6mNeRfPx0o+vF9qnF5fW++r9KLUpyV5x7nTlBWsH0Ix+EbKuADECOmumbPO7zcoDgMQuxbdMaXPFllRyoU6LrmCAgFNjLYgwzUvtD3LBzGsgZE0P7tldeE1nKokxfvfTKJQ=
 
 
 #
@@ -99,7 +92,7 @@ sass:
   style: :expanded # You might prefer to minify using :compressed
 
 # Use the following plug-ins
-gems:
+plugins:
   - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
   - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
   - jekyll-relative-links
@@ -111,9 +104,4 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
-  - node_modules
-  - package.json
-  - package-lock.json
-  - webpack
-  - webpack.config.js
   - .idea

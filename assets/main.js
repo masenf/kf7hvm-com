@@ -1,11 +1,33 @@
 // Static comments
 // from: https://github.com/eduardoboucas/popcorn/blob/gh-pages/js/main.js
+
+// The callout above the submit button. After a successful submission it takes
+// the place of the Turnstile widget, until the visitor starts another comment.
+var formStatus = {
+  // kind - 'success' or 'error'; message may contain HTML
+  show: function (kind, title, message) {
+    jQuery('.js-form-status')
+      .attr('class', 'form-status form-status--' + kind + ' js-form-status')
+      .html('<strong></strong> <span></span>')
+      .find('strong').text(title).end()
+      .find('span').html(message);
+    // Retrying after an error needs a new token, so leave the widget visible.
+    jQuery('.cf-turnstile').toggle(kind !== 'success');
+  },
+
+  clear: function () {
+    jQuery('.js-form-status').attr('class', 'js-form-status').empty();
+    jQuery('.cf-turnstile').show();
+  }
+};
+
 (function ($) {
   var $comments = $('.js-comments');
 
   $('.js-form').submit(function () {
     var form = this;
 
+    formStatus.clear();
     $("#comment-form-submit")
       .prop('disabled', true)
       .html('<span class="spinner" aria-hidden="true"></span>Sending&hellip;');
@@ -18,9 +40,9 @@
       contentType: 'application/x-www-form-urlencoded',
       success: function (data) {
         if (data.status === 'held') {
-          showModal('Comment received', 'Thanks! Your comment will appear once it has been approved.');
+          formStatus.show('success', 'Comment received', 'Thanks! Your comment will appear once it has been approved.');
         } else {
-          showModal('Comment submitted', 'Thanks! Your comment is <a href="https://github.com/masenf/kf7hvm-com/commits">submitted</a>. It will appear in a few minutes.');
+          formStatus.show('success', 'Comment submitted', 'Thanks! Your comment is <a href="https://github.com/masenf/kf7hvm-com/commits">submitted</a>. It will appear in a few minutes.');
         }
 
         $("#comment-form-submit")
@@ -29,11 +51,10 @@
 
         $(form)[0].reset();
         $(form).removeClass('disabled');
-        if (window.turnstile) turnstile.reset();
       },
       error: function (err) {
         console.log(err);
-        showModal('Error', errorMessage(err));
+        formStatus.show('error', 'Error', errorMessage(err));
         $("#comment-form-submit")
           .prop('disabled', false)
           .html("Submit");
@@ -44,8 +65,11 @@
     return false;
   });
 
-  $('.js-close-modal').click(function () {
-    $('body').removeClass('show-modal');
+  // Starting another comment: swap the widget back in, with a fresh token
+  $('.js-form').on('input', function () {
+    if (!$('.form-status--success').length) return;
+    formStatus.clear();
+    if (window.turnstile) turnstile.reset();
   });
 
   // The server's own message, whether it came as JSON or plain text
@@ -55,12 +79,6 @@
     if (/^text\/plain/i.test(type) && err.responseText) return $('<i>').text(err.responseText).html();
     if (err.status === 429) return 'Too many comments. Please try again in a few minutes.';
     return 'Something went wrong. Please try again later.';
-  }
-
-  function showModal(title, message) {
-    $('.js-modal-title').text(title);
-    $('.js-modal-text').html(message);
-    $('body').addClass('show-modal');
   }
 })(jQuery);
 
@@ -73,6 +91,8 @@ var addComment = {
   // widget blank and its token stale, so replace it with a fresh one.
   renderTurnstile: function( respond ) {
     var widget = respond.querySelector( '.cf-turnstile' );
+
+    formStatus.clear();
 
     // Not rendered yet: Turnstile will render it in its new place once loaded.
     if ( ! window.turnstile || ! widget || ! widget.firstChild ) {
