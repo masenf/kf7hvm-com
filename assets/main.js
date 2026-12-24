@@ -21,12 +21,27 @@ var formStatus = {
   }
 };
 
+// Load Turnstile once someone starts using the form, not on every page view.
+// It renders the .cf-turnstile widget by itself when it loads.
+function loadTurnstile() {
+  var src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+  if (document.querySelector('script[src="' + src + '"]')) return;
+  var script = document.createElement('script');
+  script.src = src;
+  script.async = true;
+  document.head.appendChild(script);
+}
+
 (function ($) {
   var $comments = $('.js-comments');
+
+  $('.js-form').on('focusin', loadTurnstile);
 
   $('.js-form').submit(function () {
     var form = this;
 
+    // Some browsers don't focus a clicked button, so focusin may not have fired
+    loadTurnstile();
     formStatus.clear();
     $("#comment-form-submit")
       .prop('disabled', true)
@@ -93,6 +108,7 @@ var addComment = {
     var widget = respond.querySelector( '.cf-turnstile' );
 
     formStatus.clear();
+    loadTurnstile();
 
     // Not rendered yet: Turnstile will render it in its new place once loaded.
     if ( ! window.turnstile || ! widget || ! widget.firstChild ) {
