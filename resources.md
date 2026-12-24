@@ -5,7 +5,7 @@ title: Resources
 
 # Cowlitz County / Local
 
-* [W7DG Weather](http://weather.w7dg.net)
+* [W7DG Weather](https://www.wunderground.com/dashboard/pws/KWALONGV97) \[[aprs](https://aprs.fi/weather/a/W7DG)\]
 
 # Digital Radio
 
