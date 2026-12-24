@@ -5,7 +5,6 @@ title: Resources
 
 # Cowlitz County / Local
 
-* [Ham Radio Activity Calendar](/calendar)
 * [W7DG Weather](http://weather.w7dg.net)
 
 # Digital Radio
