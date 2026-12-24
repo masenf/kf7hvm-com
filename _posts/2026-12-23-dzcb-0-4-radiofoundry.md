@@ -10,7 +10,7 @@ maintaining hobby projects, which has been breathing life back into some of my o
 stalled projects (aprs3, winlink, scanner).
 
 But it's also greatly accelerated the open source and hobby projects of
-those all around the world, allowing for the creation, porting, and maintenence of wonderful
+those all around the world, allowing for the creation, porting, and maintenance of wonderful
 projects like [RadioFoundry](https://github.com/RadioFoundry/RadioFoundry).
 
 I had heard talk recently of a strong custom firmware scene for TYT MD-UV380 and the screenshots
@@ -19,7 +19,7 @@ worked entirely in a browser (I recommend Firefox, since the backups kept failin
 
 And within an hour or so of installing, I was able to put out a dzcb-0.4.0 release
 [[changelog]](https://github.com/mycodeplug/dzcb/releases/tag/0.4.0) with support
-for the RadioFoundary web codeplug editor and push it to my radio. What would have taken
+for the RadioFoundry web codeplug editor and push it to my radio. What would have taken
 hours in the past of focused effort was just a casual prompt and some testing away.
 For projects like this, what amounts to a data translation exercise, nothing can
 beat the LLM. It's writing thorough tests, it's probing edge cases, and it's chasing
@@ -27,7 +27,7 @@ down bugs and problems that I wouldn't have the time nor inclination to even bot
 
 # Open-firmware Codeplug
 
-RadioFoundary and many other custom radio firmwares are standardizing on an on-chip
+RadioFoundry and many other custom radio firmwares are standardizing on an on-chip
 and interchange format that allows for better interoperability between firmwares and
 radios, which is something I can get behind 100%.
 
@@ -48,6 +48,7 @@ layer to work with different output types in a mostly consistent way.
   one, `dzcb` skips those zones. Please don't publish codeplugs containing Repeaterbook
   data without their permission.
 * Newer Anytone CPS formats for the 578, 878, and 890 (Thank you to [@AlwaysLearningTech](https://github.com/AlwaysLearningTech))
+* TX Permit setting for digital simplex channels, in the dmrconfig and editcp outputs (Thank you to [@singlethink](https://github.com/singlethink))
 * Transmit offsets are no longer rounded to 0.1 MHz. Repeaters with an odd split were
   getting the **wrong transmit frequency**, so rebuild your codeplug if you use any.
 
