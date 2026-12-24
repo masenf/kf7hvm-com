@@ -86,9 +86,6 @@ input/output formats and more usage information.
 
 # Upcoming Projects
 
-I've got a lot in flight, want to help out? Register on my [furer.co](https://furer.co) forum
-where I keep track of the latest progress.
-
 * simplextest.net - coordinating propagation testing
 * qsowatch - a new way of visualizing DMR network traffic
 * USB+standalone PTT switch w/ PC data+voice for Yaesu FT-2900
@@ -98,7 +95,3 @@ where I keep track of the latest progress.
 * APRS repeater info bot
 * APRS multi user web client
 * Kenwood TM-V71 / Raspberry Pi TNC / Packet setup
-
-## [myCodeplug.com](http://mycodeplug.com)
-
-Landing page / planning for my online DMR code plug editor in early development.
