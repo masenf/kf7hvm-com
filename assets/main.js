@@ -60,6 +60,23 @@
 // Released under the GNU General Public License - https://wordpress.org/about/gpl/
 // addComment.moveForm is called from comment.html when the reply link is clicked.
 var addComment = {
+  // Moving the form in the DOM reloads the Turnstile iframe, which leaves the
+  // widget blank and its token stale, so replace it with a fresh one.
+  renderTurnstile: function( respond ) {
+    var widget = respond.querySelector( '.cf-turnstile' );
+
+    // Not rendered yet: Turnstile will render it in its new place once loaded.
+    if ( ! window.turnstile || ! widget || ! widget.firstChild ) {
+      return;
+    }
+
+    turnstile.remove( widget );
+    turnstile.render( widget, {
+      sitekey: widget.getAttribute( 'data-sitekey' ),
+      theme: widget.getAttribute( 'data-theme' )
+    } );
+  },
+
   // commId - the id attribute of the comment replied to (e.g., "comment-10")
   // respondId - the string 'respond', I guess
   // postId - the page slug
@@ -88,6 +105,7 @@ var addComment = {
     }
 
     comm.parentNode.insertBefore( respond, comm.nextSibling );  //move the form from the bottom to above the next sibling
+    t.renderTurnstile( respond );
     if ( post && postId ) {
       post.value = postId;
     }
@@ -105,6 +123,7 @@ var addComment = {
 
       t.I( 'comment-replying-to-uid' ).value = null;
       temp.parentNode.insertBefore( respond, temp );  //move the comment form to its original location
+      t.renderTurnstile( respond );
       temp.parentNode.removeChild( temp );            //remove the bookmark div
       this.style.display = 'none';                    //make the cancel link invisible
       this.onclick = null;                            //retire the onclick handler
