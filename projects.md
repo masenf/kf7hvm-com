@@ -34,22 +34,31 @@ with some [modifications](https://github.com/masenf/ham2mon-gui)
 
 # [`dzcb`](https://github.com/mycodeplug/dzcb/) - DMR Zone Channel Builder
 
-Beta DMR codeplug generator for Anytone CPS 578/868/878, Farnsworth
+Beta DMR codeplug generator for
+[RadioFoundry](https://github.com/RadioFoundry/RadioFoundry), Anytone CPS
+578/868/878/890, [dmrconfig](https://github.com/OpenRTX/dmrconfig), Farnsworth
 [EditCp](https://www.farnsworth.org/dale/codeplug/editcp/) (TYT MD-UV380)
 and [GB3GF CSV](http://www.gb3gf.co.uk/downloads.html) (OpenGD77).
 
+**Latest release:** [0.4.0](https://github.com/mycodeplug/dzcb/releases/tag/0.4.0)
+(December 2026) adds RadioFoundry output and YSF channels.
+[Read the post](/_posts/2026-12-23-dzcb-0-4-radiofoundry.md).
+
 The codeplug generator downloads data from [PNWDigital.net](http://www.pnwdigital.net),
 [SeattleDMR](http://seattledmr.org), and [Repeaterbook](http://www.repeaterbook.com)
-to combine into a WA/OR regional codeplug.
+to combine into a WA/OR regional codeplug. Repeaterbook zones need
+[your own token](https://github.com/mycodeplug/dzcb#repeaterbook-proximity)
+and are skipped without one.
 
 The main repo ([`mycodeplug/dzcb`](https://github.com/mycodeplug/dzcb))
 contains the python source and builds codeplugs with default settings
-for the MD-UV380, MD-UV390, MD380, MD390, 578, 868, 878, and OpenGD77.
+for the MD-UV380, MD-UV390, MD380, MD390, 578, 868, 878, OpenGD77, and
+RadioFoundry.
 
 The [`mycodeplug/example-codeplug`](https://github.com/mycodeplug/example-codeplug/releases)
 repo leverages the `dzcb` tool and adds
-[some additional customizations](https://github.com/mycodeplug/example-codeplug/releases/tree/main/input/default):
-  * A list of repeater book locations for analog
+[some additional customizations](https://github.com/mycodeplug/example-codeplug/tree/main/input/default):
+  * A list of repeater book locations for analog (local builds only)
   * Custom zone and contact ordering
   * Additional scanlists
   
@@ -65,6 +74,7 @@ input/output formats and more usage information.
 
 ## related posts
 
+* [dzcb 0.4 and RadioFoundry](/_posts/2026-12-23-dzcb-0-4-radiofoundry.md)
 * [dzcb 0.3 sprint](/_posts/2021-03-14-dzcb-0-3-sprint.md)
 * [Banned from Repeaterbook](/_posts/2021-02-07-banned-from-repeaterbook.md)
 * [overview/demo](/_posts/2021-01-27-dzcb-demo.md)

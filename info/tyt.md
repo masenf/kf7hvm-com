@@ -66,7 +66,7 @@ different radios.
 
 Additionally `editcp` runs on windows and linux and supports JSON
 import/export for interfacing with scripts
-and codeplug generators such as [`dzcb`](https://github.com/masenf/dzcb).
+and codeplug generators such as [`dzcb`](https://github.com/mycodeplug/dzcb).
 
 `editcp` is capable of reading and writing the codeplug and contact database
 over USB, so the official CPS is not required.
