@@ -72,6 +72,22 @@ button:hover {
     color: white;
 }
 
+// shown inside the submit button while a comment is being sent
+.spinner {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-right: 0.5em;
+    vertical-align: -0.1em;
+    border: 2px solid rgba(0,0,0,.2);
+    border-top-color: $blue;
+    border-radius: 50%;
+    animation: spinner-rotate 0.8s linear infinite;
+}
+@keyframes spinner-rotate {
+    to { transform: rotate(360deg); }
+}
+
 //
 // Staticman existing comments
 //

@@ -6,10 +6,9 @@
   $('.js-form').submit(function () {
     var form = this;
 
-
-    $("#comment-form-submit").html(
-      '<svg class="icon spin"><use xlink:href="#icon-loading"></use></svg> Sending...'
-    );
+    $("#comment-form-submit")
+      .prop('disabled', true)
+      .html('<span class="spinner" aria-hidden="true"></span>Sending&hellip;');
     $(form).addClass('disabled');
 
     $.ajax({
@@ -25,6 +24,7 @@
         }
 
         $("#comment-form-submit")
+          .prop('disabled', false)
           .html("Submit");
 
         $(form)[0].reset();
@@ -34,7 +34,9 @@
       error: function (err) {
         console.log(err);
         showModal('Error', (err.responseJSON || {}).error || 'Something went wrong. Please try again later.');
-        $("#comment-form-submit").html("Submit")
+        $("#comment-form-submit")
+          .prop('disabled', false)
+          .html("Submit");
         $(form).removeClass('disabled');
         if (window.turnstile) turnstile.reset();
       }
