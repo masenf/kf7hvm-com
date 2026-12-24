@@ -15,8 +15,6 @@ bundle exec jekyll serve
 
 These are manual steps when updating certain generated data files.
 
-## `make qso-form`
-
 ## `make repeater-map`
 
 # thumbnail creation

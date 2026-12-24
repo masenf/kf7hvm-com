@@ -1,6 +1,3 @@
-qso-form:
-	yarn build
-
 .env:
 	python3 -m venv .env
 	.env/bin/python -m pip install --upgrade dzcb~=0.3
