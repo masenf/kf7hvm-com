@@ -33,7 +33,7 @@
       },
       error: function (err) {
         console.log(err);
-        showModal('Error', (err.responseJSON || {}).error || 'Something went wrong. Please try again later.');
+        showModal('Error', errorMessage(err));
         $("#comment-form-submit")
           .prop('disabled', false)
           .html("Submit");
@@ -47,6 +47,15 @@
   $('.js-close-modal').click(function () {
     $('body').removeClass('show-modal');
   });
+
+  // The server's own message, whether it came as JSON or plain text
+  function errorMessage(err) {
+    var type = err.getResponseHeader('Content-Type') || '';
+    if (err.responseJSON && err.responseJSON.error) return err.responseJSON.error;
+    if (/^text\/plain/i.test(type) && err.responseText) return $('<i>').text(err.responseText).html();
+    if (err.status === 429) return 'Too many comments. Please try again in a few minutes.';
+    return 'Something went wrong. Please try again later.';
+  }
 
   function showModal(title, message) {
     $('.js-modal-title').text(title);
