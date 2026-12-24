@@ -55,8 +55,12 @@ baseurl: ""
 
 permalink: pretty
 
-# staticman (comments) configuration
-staticman_url: https://staticman.0x26.net/v2/entry/masenf/kf7hvm-com/master/comments
+# comments: https://git.0x26.net/0x26/servers-next, outer/comments
+comments_url: https://comments.0x26.net/v1/kf7hvm/comments
+# Cloudflare Turnstile widget (public; the secret key stays on the server)
+turnstile_sitekey: TURNSTILE_SITEKEY
+
+# QSO log form: retired, its staticman server is gone
 staticman_log_url: https://staticman.0x26.net/v2/entry/masenf/kf7hvm-com/master/logentry
 
 # allow comments on all posts
